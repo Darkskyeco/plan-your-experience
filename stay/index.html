@@ -28,8 +28,11 @@ h2 .n{display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;text-align
 .btn[disabled]{opacity:.6;cursor:wait}
 .back{display:block;text-align:left;font-size:.95rem;font-weight:600;margin:0 0 10px;color:var(--w);text-decoration:none}
 .back:hover,.back:focus{text-decoration:underline}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0;align-items:stretch}
-.actions .btn{flex:1 1 220px;margin:0;width:auto}
+.step4-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 8px}
+.step4-head h2{margin:0;flex:1 1 220px}
+.step4-alt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;flex:0 1 auto}
+.step4-or{font-weight:700;color:var(--mute);letter-spacing:.06em;white-space:nowrap}
+.step4-head .btn{margin:0;width:auto;padding:12px 18px;font-size:1rem;white-space:nowrap}
 button:focus,input:focus,select:focus,textarea:focus,a:focus{outline:3px solid #8ab4ff;outline-offset:2px}
 .notice{border-left:4px solid var(--w);padding:8px 12px;margin:12px 0;background:#111}
 .hide{display:none!important}
@@ -143,7 +146,13 @@ footer a{color:var(--mute)}
 </section>
 
 <section id="s-form" class="hide">
-  <h2><span class="n">4</span>Send your booking request</h2>
+  <div class="step4-head">
+    <h2><span class="n">4</span>Send your booking request by completing the form below</h2>
+    <div class="step4-alt">
+      <span class="step4-or">— OR —</span>
+      <a class="btn alt" id="bookOnline" href="https://www.bookings247.com.au/booking2/booknow.php?property_id=3214" target="_blank" rel="noopener noreferrer">Book Online Now</a>
+    </div>
+  </div>
   <form class="card" id="form" novalidate>
     <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off"></label></div>
     <div class="field" style="margin-top:0"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name"><div class="err hide" id="e-name">Please enter your name.</div></div>
@@ -152,10 +161,7 @@ footer a{color:var(--mute)}
     <div class="field"><label for="guestsF">Number of guests</label><select id="guestsF" name="guests"></select></div>
     <div class="field"><label for="f-msg">Anything we should know? (optional)</label><textarea id="f-msg" name="message" placeholder="Special occasion, dietary needs, arrival time, children's ages..."></textarea></div>
     <div class="notice" id="formSummary"></div>
-    <div class="actions">
-      <button type="submit" class="btn" id="send">Request booking</button>
-      <a class="btn alt" id="bookOnline" href="https://www.bookings247.com.au/booking2/booknow.php?property_id=3214" target="_blank" rel="noopener noreferrer">Or book online now</a>
-    </div>
+    <button type="submit" class="btn" id="send">Request booking</button>
     <div class="err hide" id="sendErr"></div>
     <p class="small" style="margin-top:12px">This is a request, not a charge. Nothing is paid online.</p>
   </form>
@@ -202,8 +208,8 @@ var CONFIG = {
       // first row whose upTo is at least the guest count is used. Prices are per night.
       rates: [ {upTo: 4, nights2: 650, nights3plus: 550} ] },
     banksia:   { name: "Banksia Lodge",   bedrooms: 3, maxGuests: 6,
-      rates: [ {upTo: 4, nights2: 650, nights3plus: 550},
-               {upTo: 6, nights2: 875, nights3plus: 775} ] }
+      // same rate for any guest count (max 6): $875 a night for 2 nights, $775 a night for 3 or more
+      rates: [ {upTo: 6, nights2: 875, nights3plus: 775} ] }
   },
   addons: {
     sky:  { name: "Skywatching",       price: 125, lodgeGuestDiscountPct: 50 },  // per person (children pay the same); 50% off for lodge guests, skywatching only
@@ -287,7 +293,8 @@ function loadAvailability(){
   Object.keys(CONFIG.lodges).forEach(function(k){
     var L=CONFIG.lodges[k], b=document.createElement("button");
     b.type="button"; b.className="lodge"; b.id="lodge-"+k; b.setAttribute("aria-pressed","false");
-    b.innerHTML="<strong>"+L.name+"</strong><span>"+L.bedrooms+" bedrooms, up to "+L.maxGuests+" guests</span>";
+    var r=L.rates[0];
+    b.innerHTML="<strong>"+L.name+"</strong><span>"+L.bedrooms+" bedrooms, up to "+L.maxGuests+" guests</span><span>"+money(r.nights2)+" a night for 2 nights, "+money(r.nights3plus)+" a night for 3 or more</span>";
     b.onclick=function(){chooseLodge(k,true)};
     lodgeBox.appendChild(b);
   });
