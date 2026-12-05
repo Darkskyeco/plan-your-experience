@@ -33,7 +33,6 @@ h2{font-size:1.4rem;margin:0 0 6px;letter-spacing:.02em}
 .btn.alt{background:transparent;color:var(--w)}
 .btn:focus,.day:focus{outline:3px solid #8ab4ff;outline-offset:2px}
 .small{font-size:.9rem;color:var(--mute)}
-.notice{border-left:4px solid var(--w);padding:6px 12px;margin:12px 0;background:#111}
 /* month tabs and calendar */
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
 .tab{flex:0 0 auto;background:transparent;color:var(--w);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-size:.9rem;cursor:pointer}
@@ -56,7 +55,6 @@ ul.t{padding-left:1.2em;margin:8px 0}
 ul.t li{margin:6px 0}
 footer{padding:30px 0 40px;text-align:center;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line);margin-top:34px}
 footer a{color:var(--mute)}
-.notice + .notice{margin-top:10px}
 .contact-line a{color:var(--w);font-weight:600}
 .back{display:block;text-align:left;font-size:.95rem;font-weight:600;margin:0 0 10px;color:var(--w);text-decoration:none}
 .back:hover,.back:focus{text-decoration:underline}
@@ -93,12 +91,10 @@ footer a{color:var(--mute)}
   <div class="card">
     <h3>Dark Sky Hill Skywatching</h3>
     <p class="meta">Small groups, up to 8 guests. Adults $125, children $75.</p>
-    <div class="notice"><strong>Staying at Dark Sky Eco Retreat? Skywatching is half price for our guests.</strong></div>
-    <p>If the public session on your night is full, we'll run a private show for you after it, at the same guest rate. Just mention your stay when you contact us on <a href="tel:+61450511580">0450 511 580</a> or <a href="mailto:stay@darkskyeco.com.au">stay@darkskyeco.com.au</a>.</p>
     <!-- TODO: confirm session length and start time against 123Tix event 56475 -->
     <a class="btn" id="bookSky" href="https://www.123tix.com.au/">Book skywatching on 123Tix</a>
     <!-- TODO: replace https://www.123tix.com.au/ (here and in SKY_URL in the script) with the real skywatching event URL, e.g. https://darkskyhill.123tix.com.au/events/darkskyhill ... (event 56475) -->
-    <p class="small">You choose your night and tickets on the booking page. Bookings are confirmed by email. If you are staying with us and the night is full, skip the booking page and contact us instead.</p>
+    <p class="small">You choose your night and tickets on the booking page. Bookings are confirmed by email.</p>
   </div>
 </section>
 
