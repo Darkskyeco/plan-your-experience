@@ -19,6 +19,8 @@ date,lodge,status
 2027-06-01..2027-06-03,grevillea,unavailable
 2027-06-30..2027-07-04,grevillea,unavailable
 2027-07-05..2027-07-08,grevillea,unavailable
+2028-07-21..2028-07-23,grevillea,unavailable
+2028-08-12..2028-08-25,grevillea,unavailable
 # Banksia Lodge: bookings (includes stays moved from Grevillea, marked G > B in the calendar) taken from the Emu Hive guest calendar (nights slept, no guest details kept here).
 2026-12-12..2026-12-14,banksia,unavailable
 2026-12-25..2026-12-27,banksia,unavailable
@@ -43,6 +45,8 @@ date,lodge,status
 2027-09-30..2027-10-02,banksia,unavailable
 # Mark and Wendy's own block-outs (calendar events titled "Block", no G or B). Apply to both lodges.
 # Nights slept: from the start date through the morning of the end date (end morning is not a night).
+2027-02-17..2027-02-23,grevillea,unavailable
+2027-02-17..2027-02-23,banksia,unavailable
 2027-03-14..2027-03-23,grevillea,unavailable
 2027-03-14..2027-03-23,banksia,unavailable
 2027-05-16..2027-05-22,grevillea,unavailable
