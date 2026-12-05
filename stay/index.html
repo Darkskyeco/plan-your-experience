@@ -26,6 +26,10 @@ h2 .n{display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;text-align
 .btn{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:700;background:var(--w);color:#000;border-radius:12px;padding:16px 18px;margin:12px 0 0;font-size:1.1rem;border:2px solid var(--w);cursor:pointer}
 .btn.alt{background:transparent;color:var(--w)}
 .btn[disabled]{opacity:.6;cursor:wait}
+.back{display:block;text-align:left;font-size:.95rem;font-weight:600;margin:0 0 10px;color:var(--w);text-decoration:none}
+.back:hover,.back:focus{text-decoration:underline}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0;align-items:stretch}
+.actions .btn{flex:1 1 220px;margin:0;width:auto}
 button:focus,input:focus,select:focus,textarea:focus,a:focus{outline:3px solid #8ab4ff;outline-offset:2px}
 .notice{border-left:4px solid var(--w);padding:8px 12px;margin:12px 0;background:#111}
 .hide{display:none!important}
@@ -37,7 +41,7 @@ button:focus,input:focus,select:focus,textarea:focus,a:focus{outline:3px solid #
 .lodge[aria-pressed=true]{background:var(--w);color:#000;border-color:var(--w)}
 .lodge[aria-pressed=true] span{color:#222}
 /* calendar */
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
 .tab{flex:0 0 auto;background:transparent;color:var(--w);border:1px solid var(--line);border-radius:999px;padding:10px 15px;font:inherit;font-size:.95rem;cursor:pointer}
 .tab[aria-selected=true]{background:var(--w);color:#000;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
@@ -85,6 +89,7 @@ footer a{color:var(--mute)}
 <body>
 
 <header class="wrap">
+  <a class="back" href="https://www.darkskyeco.com.au">← Back to website</a>
   <div class="brand">DARK SKY ECO RETREAT</div>
   <h1>Plan your stay and experiences</h1>
   <p class="lead">Coonabarabran, NSW. Choose your lodge, pick your dates and send us a booking request.</p>
@@ -131,7 +136,6 @@ footer a{color:var(--mute)}
       <div class="small" id="cavePrice"></div>
       <div class="step" style="margin-top:8px"><button type="button" id="caveMinus" aria-label="Fewer people for the cave tour">&minus;</button><output id="caveN">0</output><button type="button" id="cavePlus" aria-label="More people for the cave tour">+</button><span class="small" id="caveLine"></span></div>
     </div>
-    <div class="notice"><strong>Emus:</strong> you are welcome to visit our emus and join in the feeding, at no charge.</div>
     <div id="addonRows"></div>
     <div class="total"><span>Estimated total</span><span id="total"></span></div>
     <p class="small" id="estNote" style="margin:8px 0 0"></p>
@@ -148,7 +152,10 @@ footer a{color:var(--mute)}
     <div class="field"><label for="guestsF">Number of guests</label><select id="guestsF" name="guests"></select></div>
     <div class="field"><label for="f-msg">Anything we should know? (optional)</label><textarea id="f-msg" name="message" placeholder="Special occasion, dietary needs, arrival time, children's ages..."></textarea></div>
     <div class="notice" id="formSummary"></div>
-    <button type="submit" class="btn" id="send">Request booking</button>
+    <div class="actions">
+      <button type="submit" class="btn" id="send">Request booking</button>
+      <a class="btn alt" id="bookOnline" href="https://www.bookings247.com.au/booking2/booknow.php?property_id=3214" target="_blank" rel="noopener noreferrer">Or book online now</a>
+    </div>
     <div class="err hide" id="sendErr"></div>
     <p class="small" style="margin-top:12px">This is a request, not a charge. Nothing is paid online.</p>
   </form>
@@ -312,13 +319,26 @@ function loadAvailability(){
   /* ---------- calendar ---------- */
   function labSpan(shortT,longT){return '<small><span class="s">'+shortT+'</span><span class="l">'+longT+'</span></small>'}
   function drawTabs(){
-    var t=$("tabs"); t.innerHTML="";
-    months.forEach(function(mm,i){
-      var b=document.createElement("button"); b.type="button"; b.className="tab"; b.setAttribute("role","tab");
-      b.textContent=MON[mm[1]].slice(0,3)+" "+mm[0]; b.setAttribute("aria-selected",i==S.cur);
-      b.onclick=function(){S.cur=i;drawTabs();drawGrid()}; t.appendChild(b);
-    });
-    var sel=t.children[S.cur]; if(sel&&sel.scrollIntoView&&t.scrollTo) t.scrollTo({left:sel.offsetLeft-20});
+    var t=$("tabs");
+    if(t.children.length!==months.length){
+      t.innerHTML="";
+      months.forEach(function(mm,i){
+        var b=document.createElement("button"); b.type="button"; b.className="tab"; b.setAttribute("role","tab");
+        b.textContent=MON[mm[1]].slice(0,3)+" "+mm[0];
+        b.onclick=function(){S.cur=i;drawTabs();drawGrid()};
+        t.appendChild(b);
+      });
+    }
+    Array.prototype.forEach.call(t.children,function(b,i){b.setAttribute("aria-selected",i==S.cur)});
+    var sel=t.children[S.cur];
+    if(sel){
+      requestAnimationFrame(function(){
+        // Scroll the strip only — block:nearest / scrollLeft so the page itself does not jump.
+        var tRect=t.getBoundingClientRect(), sRect=sel.getBoundingClientRect();
+        var delta=(sRect.left+sRect.width/2)-(tRect.left+tRect.width/2);
+        if(Math.abs(delta)>1) t.scrollLeft+=delta;
+      });
+    }
   }
   function drawGrid(){
     var g=$("grid"); g.innerHTML="";
