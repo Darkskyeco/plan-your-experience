@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan your stay and experiences | Dark Sky Eco Retreat, Coonabarabran</title>
+<meta name="description" content="Choose Grevillea Lodge or Banksia Lodge at Dark Sky Eco Retreat, Coonabarabran, pick your dates, see your quote and send a booking request.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23000'/%3E%3Cpath d='M40 12a22 22 0 1 0 12 38A18 18 0 0 1 40 12z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#000;--card:#0e0e0e;--line:#3a3a3a;--text:#f2f2f2;--mute:#b5b5b5;--w:#fff;--err:#ff9a9a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--w)}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+header{text-align:center;padding:26px 0 8px}
+.brand{font-size:.95rem;letter-spacing:.22em;font-weight:700;color:var(--mute)}
+h1{font-size:1.75rem;line-height:1.2;margin:10px 0 8px}
+.lead{color:var(--mute);margin:0 0 6px}
+section{padding:22px 0 4px}
+h2{font-size:1.35rem;margin:0 0 4px;line-height:1.25}
+h2 .n{display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border:2px solid var(--w);border-radius:50%;font-size:.8em;margin-right:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.small{font-size:.9rem;color:var(--mute)}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:700;background:var(--w);color:#000;border-radius:12px;padding:16px 18px;margin:12px 0 0;font-size:1.1rem;border:2px solid var(--w);cursor:pointer}
+.btn.alt{background:transparent;color:var(--w)}
+.btn[disabled]{opacity:.6;cursor:wait}
+button:focus,input:focus,select:focus,textarea:focus,a:focus{outline:3px solid #8ab4ff;outline-offset:2px}
+.notice{border-left:4px solid var(--w);padding:8px 12px;margin:12px 0;background:#111}
+.hide{display:none!important}
+/* lodge choice */
+.lodges{display:grid;gap:12px}
+.lodge{display:block;width:100%;text-align:left;font:inherit;background:var(--card);color:var(--w);border:2px solid var(--line);border-radius:14px;padding:18px;cursor:pointer}
+.lodge strong{display:block;font-size:1.3rem;line-height:1.25}
+.lodge span{display:block;color:var(--mute);font-size:1.05rem;margin-top:2px}
+.lodge[aria-pressed=true]{background:var(--w);color:#000;border-color:var(--w)}
+.lodge[aria-pressed=true] span{color:#222}
+/* calendar */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.tab{flex:0 0 auto;background:transparent;color:var(--w);border:1px solid var(--line);border-radius:999px;padding:10px 15px;font:inherit;font-size:.95rem;cursor:pointer}
+.tab[aria-selected=true]{background:var(--w);color:#000;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.dow{font-size:.78rem;color:var(--mute);padding:2px 0}
+.day{min-height:56px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;border-radius:10px;font:inherit;font-size:1.05rem;border:1px solid transparent;background:transparent;color:#666;padding:0}
+.day small{display:block;font-size:.66rem;font-weight:600;margin-top:3px}
+.day .l{display:none}
+.day.open{border-color:var(--w);color:var(--w);cursor:pointer;background:#141414;font-weight:700}
+.day.out{border-style:dashed}
+.day.taken{border-color:#4a4a4a;color:#8a8a8a;font-weight:700;background:repeating-linear-gradient(135deg,#0b0b0b,#0b0b0b 5px,#1a1a1a 5px,#1a1a1a 10px)}
+.day.past{color:#444}
+.day.inrange{background:#cfcfcf;color:#000;border-color:#cfcfcf}
+.day.sel{background:var(--w);color:#000;border-color:var(--w);box-shadow:0 0 0 2px #8ab4ff}
+.legend{display:flex;gap:14px;font-size:.88rem;color:var(--mute);margin:12px 0 0;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--w)}
+.legend i.t{border-color:#555;background:#222}
+.legend i.s{background:var(--w)}
+.status{margin:14px 0 0;font-size:1.1rem;font-weight:600;min-height:1.6em}
+.status.warn{color:var(--err)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}
+.chip{border:1px solid var(--w);border-radius:999px;padding:9px 14px;background:#141414;color:var(--w);font:inherit;font-size:.95rem;cursor:pointer}
+/* quote */
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .amt{font-weight:700;white-space:nowrap;text-align:right}
+.row .sub{display:block;color:var(--mute);font-size:.9rem;font-weight:400}
+s{color:var(--mute)}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:1.5rem;font-weight:800;padding:14px 0 4px;border-top:2px solid var(--w);margin-top:6px}
+.field{margin:14px 0}
+.field label{display:block;font-weight:700;margin-bottom:5px}
+input,select,textarea{width:100%;font:inherit;font-size:1.1rem;background:#fff;color:#000;border:2px solid #fff;border-radius:10px;padding:13px 12px}
+textarea{min-height:100px}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:56px;height:56px;border-radius:12px;border:2px solid var(--w);background:transparent;color:var(--w);font:inherit;font-size:1.7rem;font-weight:700;cursor:pointer;flex:0 0 auto}
+.step output{min-width:2ch;text-align:center;font-size:1.4rem;font-weight:700}
+.addon{padding:14px 0;border-bottom:1px solid var(--line)}
+.addon:last-of-type{border-bottom:0}
+.addon h3{margin:0 0 2px;font-size:1.15rem}
+.err{color:var(--err);font-weight:600;margin-top:5px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer{padding:30px 0 40px;text-align:center;color:var(--mute);font-size:.92rem;border-top:1px solid var(--line);margin-top:34px}
+footer a{color:var(--mute)}
+@media(min-width:520px){.day .s{display:none}.day .l{display:inline}.day small{font-size:.72rem}}
+</style></head>
+<body>
+
+<header class="wrap">
+  <div class="brand">DARK SKY ECO RETREAT</div>
+  <h1>Plan your stay and experiences</h1>
+  <p class="lead">Coonabarabran, NSW. Choose your lodge, pick your dates and send us a booking request.</p>
+</header>
+
+<main class="wrap">
+
+<section id="s-lodge">
+  <h2><span class="n">1</span>Choose your lodge</h2>
+  <div class="lodges" id="lodges"></div>
+</section>
+
+<section id="s-dates" class="hide">
+  <h2><span class="n">2</span>Pick your dates</h2>
+  <p class="lead">Tap your <strong>arrival day</strong>, then your <strong>departure day</strong>. Minimum <span id="minN">2</span> nights.</p>
+  <div class="card">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Month"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <div class="legend"><span><i></i>Available</span><span><i class="t"></i>Unavailable</span><span><i class="s"></i>Your stay</span></div>
+    <div class="status" id="status" role="status"></div>
+    <button type="button" class="btn alt hide" id="clear">Clear dates</button>
+    <div class="small" style="margin-top:14px">Next available arrival days</div>
+    <div class="chips" id="chips"></div>
+  </div>
+</section>
+
+<section id="s-quote" class="hide">
+  <h2><span class="n">3</span>Your quote</h2>
+  <div class="card">
+    <div class="field" style="margin-top:0">
+      <label for="guestsQ">Number of guests <span class="small" id="maxNote"></span></label>
+      <select id="guestsQ"></select>
+    </div>
+    <div id="lodgeRows"></div>
+    <h3 style="margin:18px 0 0;font-size:1.2rem">Add experiences (optional)</h3>
+    <p class="small" style="margin:2px 0 0">Choose how many people. We will agree the nights with you when we confirm.</p>
+    <div class="addon">
+      <h3>Skywatching at Dark Sky Hill</h3>
+      <div class="small" id="skyPrice"></div>
+      <div class="step" style="margin-top:8px"><button type="button" id="skyMinus" aria-label="Fewer people for skywatching">&minus;</button><output id="skyN">0</output><button type="button" id="skyPlus" aria-label="More people for skywatching">+</button><span class="small" id="skyLine"></span></div>
+    </div>
+    <div class="addon">
+      <h3>Heritage Cave Tour</h3>
+      <div class="small" id="cavePrice"></div>
+      <div class="step" style="margin-top:8px"><button type="button" id="caveMinus" aria-label="Fewer people for the cave tour">&minus;</button><output id="caveN">0</output><button type="button" id="cavePlus" aria-label="More people for the cave tour">+</button><span class="small" id="caveLine"></span></div>
+    </div>
+    <div class="notice"><strong>Emus:</strong> you are welcome to visit our emus and join in the feeding, at no charge.</div>
+    <div id="addonRows"></div>
+    <div class="total"><span>Estimated total</span><span id="total"></span></div>
+    <p class="small" id="estNote" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+<section id="s-form" class="hide">
+  <h2><span class="n">4</span>Send your booking request</h2>
+  <form class="card" id="form" novalidate>
+    <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off"></label></div>
+    <div class="field" style="margin-top:0"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name"><div class="err hide" id="e-name">Please enter your name.</div></div>
+    <div class="field"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><div class="err hide" id="e-phone">Please enter a phone number we can reach you on.</div></div>
+    <div class="field"><label for="f-email">Email address</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email"><div class="err hide" id="e-email">Please enter a valid email address.</div></div>
+    <div class="field"><label for="guestsF">Number of guests</label><select id="guestsF" name="guests"></select></div>
+    <div class="field"><label for="f-msg">Anything we should know? (optional)</label><textarea id="f-msg" name="message" placeholder="Special occasion, dietary needs, arrival time, children's ages..."></textarea></div>
+    <div class="notice" id="formSummary"></div>
+    <button type="submit" class="btn" id="send">Request booking</button>
+    <div class="err hide" id="sendErr"></div>
+    <p class="small" style="margin-top:12px">This is a request, not a charge. Nothing is paid online.</p>
+  </form>
+</section>
+
+<section id="s-done" class="hide" tabindex="-1">
+  <div class="card">
+    <h2 id="doneTitle">Thank you!</h2>
+    <p>Your booking request has been sent. <strong>Mark &amp; Wendy will be in touch shortly</strong> to confirm your stay and send you an EFT invoice.</p>
+    <div class="notice" id="doneSummary"></div>
+    <p>If you need us sooner, call <a href="tel:+61450511580">0450 511 580</a>.</p>
+    <p style="margin-bottom:0">Warm regards,<br><strong>Mark &amp; Wendy Osmond</strong><br>Dark Sky Eco Retreat<br>68 Carmichael Lane, Coonabarabran NSW 2357<br>0450 511 580</p>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="card">
+    <h3 style="margin:0 0 4px">Questions?</h3>
+    <p style="margin:6px 0">Mark &amp; Wendy are happy to help. Open 7 days, 9am to 5pm.</p>
+    <a class="btn" href="tel:+61450511580">Call 0450 511 580</a>
+    <a class="btn alt" href="mailto:stay@darkskyeco.com.au">Email us</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <div>Dark Sky Eco Retreat<br>68 Carmichael Lane, Coonabarabran NSW 2357<br>0450 511 580</div>
+  <p><a href="https://darkskyeco.com.au/">darkskyeco.com.au</a></p>
+</footer>
+
+<script>
+/* ======================= CONFIG: change prices and rules here ======================= */
+var CONFIG = {
+  recipient: "stay@darkskyeco.com.au",      // booking requests are emailed here (via FormSubmit.co)
+  phone: "0450 511 580",
+  address: "68 Carmichael Lane, Coonabarabran NSW 2357",
+  availabilityFile: "availability.csv",     // nights that are NOT available (see README)
+  monthsForward: 13,                        // months shown, starting with this month
+  earliestArrivalDaysFromToday: 1,          // 1 = earliest arrival is tomorrow; 0 = today
+  minNights: 2,
+  lodges: {
+    grevillea: { name: "Grevillea Lodge", bedrooms: 2, maxGuests: 4,
+      // first row whose upTo is at least the guest count is used. Prices are per night.
+      rates: [ {upTo: 4, nights2: 650, nights3plus: 550} ] },
+    banksia:   { name: "Banksia Lodge",   bedrooms: 3, maxGuests: 6,
+      rates: [ {upTo: 4, nights2: 650, nights3plus: 550},
+               {upTo: 6, nights2: 875, nights3plus: 775} ] }
+  },
+  addons: {
+    sky:  { name: "Skywatching",       price: 125, lodgeGuestDiscountPct: 50 },  // per person (children pay the same); 50% off for lodge guests, skywatching only
+    cave: { name: "Heritage Cave Tour", price: 75,  lodgeGuestDiscountPct: 0 }    // per person (children pay the same); lodge guests pay full price
+  }
+};
+/* ==================================================================================== */
+
+/* AVAILABILITY: where "unavailable nights" come from.
+   Today they come from availability.csv (date,lodge,status), read when the page loads.
+   To use a live feed later (Update247, an iCal link, a Google Calendar), replace the body of
+   loadAvailability() so it resolves to
+      {grevillea: {"2027-01-07": true, ...}, banksia: {"2027-02-01": true, ...}}   (night -> true when taken)
+   and nothing else on the page needs to change. */
+function loadAvailability(){
+  return fetch(CONFIG.availabilityFile+"?v="+Date.now(),{cache:"no-store"}).then(function(r){
+    if(!r.ok) throw new Error("availability file "+r.status);
+    return r.text();
+  }).then(function(txt){
+    var out={grevillea:{},banksia:{}};
+    function addDays(s,n){var p=s.split("-");var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n));return d.toISOString().slice(0,10)}
+    txt.split(/\r?\n/).forEach(function(line){
+      line=line.trim(); if(!line||line.charAt(0)=="#") return;
+      var c=line.split(",").map(function(x){return x.trim()});
+      var m=/^(\d{4}-\d{2}-\d{2})(?:\.\.(\d{4}-\d{2}-\d{2}))?$/.exec(c[0]);
+      if(!m) return;                                   // skips the header row
+      var lodge=(c[1]||"").toLowerCase(), status=(c[2]||"unavailable").toLowerCase();
+      if(!out[lodge] || status!="unavailable") return;
+      var s=m[1], e=m[2]||m[1], guard=0;
+      while(s<=e && guard++<1000){out[lodge][s]=true; s=addDays(s,1)}
+    });
+    return out;
+  });
+}
+
+(function(){
+  var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], DOWL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  function $(id){return document.getElementById(id)}
+  function pad(n){return (n<10?"0":"")+n}
+  function iso(y,m,d){return y+"-"+pad(m+1)+"-"+pad(d)}
+  function addDays(s,n){var p=s.split("-");return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n)).toISOString().slice(0,10)}
+  function diff(a,b){var p=a.split("-"),q=b.split("-");return Math.round((Date.UTC(+q[0],+q[1]-1,+q[2])-Date.UTC(+p[0],+p[1]-1,+p[2]))/864e5)}
+  function short(s){var p=s.split("-");return DOWL[new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()].slice(0,3)+" "+(+p[2])+" "+MON[+p[1]-1].slice(0,3)}
+  function pretty(s){var p=s.split("-");return DOWL[new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()]+" "+(+p[2])+" "+MON[+p[1]-1]+" "+p[0]}
+  function money(n){return "$"+(n%1===0?n.toLocaleString("en-AU"):n.toFixed(2))}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+  var today=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  var earliest=addDays(today,CONFIG.earliestArrivalDaysFromToday);
+  var tp=today.split("-"), months=[], y=+tp[0], m=+tp[1]-1;
+  for(var i=0;i<CONFIG.monthsForward;i++){months.push([y,m]);m++;if(m>11){m=0;y++}}
+  var lm=months[months.length-1], LAST=iso(lm[0],lm[1],new Date(Date.UTC(lm[0],lm[1]+1,0)).getUTCDate());   // last night shown
+
+  var taken=null;   // {grevillea:{}, banksia:{}} once loaded
+  var S={lodge:null,cur:0,arr:null,dep:null,guests:2,sky:0,cave:0};
+
+  function nightOk(s){return s>=earliest && s<=LAST && !(taken[S.lodge]&&taken[S.lodge][s])}
+  function validDep(d){   // departure d is allowed if every night from arrival to d-1 is free
+    if(!S.arr||diff(S.arr,d)<CONFIG.minNights||d>addDays(LAST,1)) return false;
+    for(var s=S.arr;s<d;s=addDays(s,1)) if(!nightOk(s)) return false;
+    return true;
+  }
+  function nights(){return (S.arr&&S.dep)?diff(S.arr,S.dep):0}
+
+  /* ---------- pricing ---------- */
+  function lodgeRate(){
+    var L=CONFIG.lodges[S.lodge], r=null;
+    for(var i=0;i<L.rates.length;i++){ if(S.guests<=L.rates[i].upTo){r=L.rates[i];break} }
+    return r||L.rates[L.rates.length-1];
+  }
+  function perNight(){var r=lodgeRate();return nights()>=3?r.nights3plus:r.nights2}
+  function addonPrice(k){var a=CONFIG.addons[k];return a.price*(1-a.lodgeGuestDiscountPct/100)}
+  function quote(){
+    var n=nights(), lodgeCost=perNight()*n, skyCost=addonPrice("sky")*S.sky, caveCost=addonPrice("cave")*S.cave;
+    return {nights:n,perNight:perNight(),lodge:lodgeCost,sky:skyCost,cave:caveCost,total:lodgeCost+skyCost+caveCost};
+  }
+
+  /* ---------- lodge buttons ---------- */
+  var lodgeBox=$("lodges");
+  Object.keys(CONFIG.lodges).forEach(function(k){
+    var L=CONFIG.lodges[k], b=document.createElement("button");
+    b.type="button"; b.className="lodge"; b.id="lodge-"+k; b.setAttribute("aria-pressed","false");
+    b.innerHTML="<strong>"+L.name+"</strong><span>"+L.bedrooms+" bedrooms, up to "+L.maxGuests+" guests</span>";
+    b.onclick=function(){chooseLodge(k,true)};
+    lodgeBox.appendChild(b);
+  });
+  $("minN").textContent=CONFIG.minNights;
+
+  function chooseLodge(k,scroll){
+    if(!taken) return;
+    if(S.lodge!==k){S.arr=null;S.dep=null}
+    S.lodge=k;
+    var max=CONFIG.lodges[k].maxGuests; if(S.guests>max) S.guests=max;
+    Object.keys(CONFIG.lodges).forEach(function(x){$("lodge-"+x).setAttribute("aria-pressed",x==k)});
+    $("s-dates").classList.remove("hide");
+    fillGuests();
+    jumpToFirstAvailable();
+    refreshAll();
+    if(scroll) $("s-dates").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function firstAvailable(count){
+    var out=[], s=earliest;
+    while(s<=LAST && out.length<count){
+      if(nightOk(s) && nightOk(addDays(s,1))) out.push(s);   // can start a 2-night stay here
+      s=addDays(s,1);
+    }
+    return out;
+  }
+  function monthIndexOf(s){var p=s.split("-");for(var i=0;i<months.length;i++) if(months[i][0]==+p[0]&&months[i][1]==+p[1]-1) return i;return 0}
+  function jumpToFirstAvailable(){var f=firstAvailable(1);S.cur=f.length?monthIndexOf(f[0]):0}
+
+  /* ---------- calendar ---------- */
+  function labSpan(shortT,longT){return '<small><span class="s">'+shortT+'</span><span class="l">'+longT+'</span></small>'}
+  function drawTabs(){
+    var t=$("tabs"); t.innerHTML="";
+    months.forEach(function(mm,i){
+      var b=document.createElement("button"); b.type="button"; b.className="tab"; b.setAttribute("role","tab");
+      b.textContent=MON[mm[1]].slice(0,3)+" "+mm[0]; b.setAttribute("aria-selected",i==S.cur);
+      b.onclick=function(){S.cur=i;drawTabs();drawGrid()}; t.appendChild(b);
+    });
+    var sel=t.children[S.cur]; if(sel&&sel.scrollIntoView&&t.scrollTo) t.scrollTo({left:sel.offsetLeft-20});
+  }
+  function drawGrid(){
+    var g=$("grid"); g.innerHTML="";
+    DOW.forEach(function(d){var e=document.createElement("div");e.className="dow";e.textContent=d;g.appendChild(e)});
+    var yy=months[S.cur][0], mm=months[S.cur][1];
+    var first=(new Date(Date.UTC(yy,mm,1)).getUTCDay()+6)%7;
+    for(var i=0;i<first;i++) g.appendChild(document.createElement("div"));
+    var n=new Date(Date.UTC(yy,mm+1,0)).getUTCDate();
+    for(var d=1;d<=n;d++){
+      var s=iso(yy,mm,d), b=document.createElement("button"); b.type="button";
+      var cls="day", lab="", aria=short(s), enabled=false;
+      var picking=S.arr&&!S.dep;
+      if(s<earliest){ cls+=" past"; aria+=", not available" }
+      else if(S.arr&&S.dep&&s>=S.arr&&s<S.dep){
+        enabled=true;
+        if(s==S.arr){cls+=" sel open"; lab=labSpan("In","Arrive"); aria+=", arrival"}
+        else {cls+=" inrange"; lab=labSpan("Stay","Your stay"); aria+=", your stay"}
+      }
+      else if(S.arr&&S.dep&&s==S.dep){ cls+=" sel open"; lab=labSpan("Out","Depart"); enabled=true; aria+=", departure" }
+      else if(picking&&s==S.arr){ cls+=" sel open"; lab=labSpan("In","Arrive"); enabled=true; aria+=", arrival, tap again to clear" }
+      else if(picking&&validDep(s)){
+        cls+=" open"+(nightOk(s)?"":" out");
+        lab=nightOk(s)?labSpan("Open","Available"):labSpan("Out","Depart"); enabled=true; aria+=", tap to depart this day";
+      }
+      else if(nightOk(s)){ cls+=" open"; lab=labSpan("Open","Available"); enabled=true; aria+=", available" }
+      else { cls+=" taken"; lab=labSpan("Taken","Unavailable"); aria+=", unavailable" }
+      b.className=cls; b.innerHTML="<span>"+d+"</span>"+lab; b.setAttribute("aria-label",aria);
+      if(enabled){ (function(s){b.onclick=function(){tapDay(s)}})(s) } else { b.disabled=true }
+      g.appendChild(b);
+    }
+  }
+  function setStatus(msg,warn){var e=$("status");e.textContent=msg;e.className="status"+(warn?" warn":"")}
+  function statusDefault(){
+    if(!S.arr) setStatus("Tap your arrival day.");
+    else if(!S.dep) setStatus("Arriving "+short(S.arr)+". Now tap your departure day.");
+    else setStatus(short(S.arr)+" to "+short(S.dep)+": "+nights()+" night"+(nights()==1?"":"s")+".");
+    $("clear").classList.toggle("hide",!S.arr);
+  }
+  function tapDay(s){
+    if(S.arr&&!S.dep){
+      if(s==S.arr){S.arr=null}
+      else if(validDep(s)){S.dep=s; afterDates(); return}
+      else if(s>S.arr&&diff(S.arr,s)<CONFIG.minNights&&nightOk(s)){ statusDefault(); setStatus("Minimum stay is "+CONFIG.minNights+" nights. Tap a later departure day.",true); drawGrid(); return }
+      else if(nightOk(s)){S.arr=s}
+    } else { S.arr=s; S.dep=null }
+    afterDates();
+  }
+  function afterDates(){
+    statusDefault(); drawGrid(); renderQuote();
+    var ready=!!(S.arr&&S.dep);
+    $("s-quote").classList.toggle("hide",!ready); $("s-form").classList.toggle("hide",!ready);
+    $("s-done").classList.add("hide");
+    if(ready) $("s-quote").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  $("clear").onclick=function(){S.arr=null;S.dep=null;afterDates()};
+  function drawChips(){
+    var c=$("chips"); c.innerHTML="";
+    var f=firstAvailable(6);
+    if(!f.length){c.innerHTML='<span class="small">No available nights in the next 13 months. Please call '+CONFIG.phone+'.</span>';return}
+    f.forEach(function(s){
+      var b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=short(s);
+      b.onclick=function(){S.cur=monthIndexOf(s);S.arr=s;S.dep=null;afterDates();drawTabs()};
+      c.appendChild(b);
+    });
+  }
+
+  /* ---------- guests ---------- */
+  function fillGuests(){
+    var max=CONFIG.lodges[S.lodge].maxGuests;
+    ["guestsQ","guestsF"].forEach(function(id){
+      var sel=$(id); sel.innerHTML="";
+      for(var i=1;i<=max;i++){var o=document.createElement("option");o.value=i;o.textContent=i+(i==1?" guest":" guests");sel.appendChild(o)}
+      sel.value=S.guests;
+    });
+    $("maxNote").textContent="(up to "+max+" in "+CONFIG.lodges[S.lodge].name+")";
+  }
+  function setGuests(n){
+    S.guests=+n; $("guestsQ").value=n; $("guestsF").value=n;
+    if(S.sky>S.guests) S.sky=S.guests; if(S.cave>S.guests) S.cave=S.guests;
+    renderQuote();
+  }
+  $("guestsQ").onchange=function(){setGuests(this.value)};
+  $("guestsF").onchange=function(){setGuests(this.value)};
+  [["sky",1],["sky",-1],["cave",1],["cave",-1]].forEach(function(p){
+    $(p[0]+(p[1]>0?"Plus":"Minus")).onclick=function(){
+      var v=S[p[0]]+p[1]; if(v<0||v>S.guests) return; S[p[0]]=v; renderQuote();
+    };
+  });
+
+  /* ---------- quote ---------- */
+  function renderQuote(){
+    if(!(S.arr&&S.dep)) return;
+    var q=quote(), L=CONFIG.lodges[S.lodge], r=lodgeRate();
+    $("lodgeRows").innerHTML=
+      '<div class="row"><div>'+esc(L.name)+'<span class="sub">'+pretty(S.arr)+' to '+pretty(S.dep)+'</span></div></div>'+
+      '<div class="row"><div>'+q.nights+' night'+(q.nights==1?"":"s")+' at '+money(q.perNight)+' a night<span class="sub">'+S.guests+' guest'+(S.guests==1?"":"s")+(q.nights>=3?", 3 or more nights rate":", 2 night rate")+'</span></div><div class="amt">'+money(q.lodge)+'</div></div>';
+    var sk=CONFIG.addons.sky, ca=CONFIG.addons.cave;
+    $("skyPrice").innerHTML=(sk.lodgeGuestDiscountPct?'<s>'+money(sk.price)+'</s> <strong>'+money(addonPrice("sky"))+'</strong> per person, '+sk.lodgeGuestDiscountPct+'% off for our lodge guests':money(sk.price)+' per person');
+    $("cavePrice").innerHTML=(ca.lodgeGuestDiscountPct?'<s>'+money(ca.price)+'</s> <strong>'+money(addonPrice("cave"))+'</strong> per person':'<strong>'+money(ca.price)+'</strong> per person');
+    $("skyN").textContent=S.sky; $("caveN").textContent=S.cave;
+    $("skyLine").textContent=S.sky?(S.sky+" x "+money(addonPrice("sky"))+" = "+money(q.sky)):"";
+    $("caveLine").textContent=S.cave?(S.cave+" x "+money(addonPrice("cave"))+" = "+money(q.cave)):"";
+    var rows="";
+    if(S.sky) rows+='<div class="row"><div>Skywatching, '+S.sky+' '+(S.sky==1?"person":"people")+'<span class="sub">'+money(addonPrice("sky"))+' each after the lodge guest discount</span></div><div class="amt">'+money(q.sky)+'</div></div>';
+    if(S.cave) rows+='<div class="row"><div>Heritage Cave Tour, '+S.cave+' '+(S.cave==1?"person":"people")+'<span class="sub">'+money(addonPrice("cave"))+' each</span></div><div class="amt">'+money(q.cave)+'</div></div>';
+    $("addonRows").innerHTML=rows;
+    $("total").textContent=money(q.total);
+    $("estNote").textContent="This quote is an estimate. Mark & Wendy confirm the final invoice. All prices are per person, children included.";
+    $("formSummary").innerHTML="<strong>"+esc(L.name)+"</strong>, "+short(S.arr)+" to "+short(S.dep)+", "+q.nights+" nights, "+S.guests+" guest"+(S.guests==1?"":"s")+
+      (S.sky?"<br>Skywatching: "+S.sky:"")+(S.cave?"<br>Heritage Cave Tour: "+S.cave:"")+"<br>Estimated total: <strong>"+money(q.total)+"</strong>";
+  }
+
+  /* ---------- sending the request ---------- */
+  function val(id){return $(id).value.trim()}
+  function show(id,on){$(id).classList.toggle("hide",!on)}
+  function buildMessage(){
+    var q=quote(), L=CONFIG.lodges[S.lodge];
+    return {
+      "Lodge":L.name, "Arrival":pretty(S.arr), "Departure":pretty(S.dep), "Nights":q.nights, "Guests":S.guests,
+      "Lodge rate":money(q.perNight)+" a night = "+money(q.lodge),
+      "Skywatching (people)":S.sky?(S.sky+" = "+money(q.sky)):"none",
+      "Heritage Cave Tour (people)":S.cave?(S.cave+" = "+money(q.cave)):"none",
+      "Estimated total":money(q.total),
+      "Name":val("f-name"), "Phone":val("f-phone"), "Email":val("f-email"),
+      "Message":val("f-msg")||"(none)"
+    };
+  }
+  $("form").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var ok=true, nm=val("f-name"), ph=val("f-phone"), em=val("f-email");
+    show("e-name",!nm); show("e-phone",ph.replace(/\D/g,"").length<8); show("e-email",!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em));
+    ok=nm&&ph.replace(/\D/g,"").length>=8&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em);
+    if(!ok){var f=document.querySelector(".err:not(.hide)");if(f)f.scrollIntoView({behavior:"smooth",block:"center"});return}
+    if($("honey").value){showDone();return}   // a robot filled the hidden field: pretend it worked
+    var msg=buildMessage(), L=CONFIG.lodges[S.lodge];
+    var payload={}; for(var k in msg) payload[k]=msg[k];
+    payload["_subject"]="Stay request: "+L.name+", "+short(S.arr)+" to "+short(S.dep)+" ("+nights()+" nights), "+nm;
+    payload["_template"]="table"; payload["_captcha"]="false"; payload["email"]=em; payload["name"]=nm;
+    var btn=$("send"); btn.disabled=true; btn.textContent="Sending..."; show("sendErr",false);
+    fetch("https://formsubmit.co/ajax/"+CONFIG.recipient,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success==="false"||j.success===false) throw new Error(j.message||("status "+r.status)); return j})})
+      .then(function(){showDone()})
+      .catch(function(){
+        var body=Object.keys(msg).map(function(k){return k+": "+msg[k]}).join("\n");
+        var href="mailto:"+CONFIG.recipient+"?subject="+encodeURIComponent(payload["_subject"])+"&body="+encodeURIComponent(body);
+        var e=$("sendErr"); e.innerHTML="Sorry, that didn't send. Please call us on <a href=\"tel:+61450511580\">"+CONFIG.phone+"</a> or <a href=\""+href+"\">tap here to email your request instead</a>.";
+        show("sendErr",true); btn.disabled=false; btn.textContent="Request booking";
+      });
+  });
+  function showDone(){
+    var q=quote(), L=CONFIG.lodges[S.lodge], nm=val("f-name").split(/\s+/)[0]||"";
+    $("doneTitle").textContent="Thank you"+(nm?", "+nm:"")+"!";
+    $("doneSummary").innerHTML="<strong>"+esc(L.name)+"</strong><br>"+pretty(S.arr)+" to "+pretty(S.dep)+" ("+q.nights+" nights)<br>"+S.guests+" guest"+(S.guests==1?"":"s")+
+      (S.sky?"<br>Skywatching: "+S.sky:"")+(S.cave?"<br>Heritage Cave Tour: "+S.cave:"")+"<br>Estimated total: <strong>"+money(q.total)+"</strong> (final invoice confirmed by us)";
+    ["s-lodge","s-dates","s-quote","s-form"].forEach(function(id){$(id).classList.add("hide")});
+    $("s-done").classList.remove("hide"); $("s-done").scrollIntoView({behavior:"smooth",block:"start"}); $("s-done").focus();
+  }
+
+  function refreshAll(){drawTabs();drawGrid();drawChips();statusDefault();renderQuote();
+    var ready=!!(S.arr&&S.dep); $("s-quote").classList.toggle("hide",!ready); $("s-form").classList.toggle("hide",!ready)}
+
+  /* ---------- start ---------- */
+  loadAvailability().then(function(a){taken=a;
+    var h=(location.hash||"").replace("#","").toLowerCase();
+    if(CONFIG.lodges[h]) chooseLodge(h,false);
+  }).catch(function(){
+    lodgeBox.innerHTML='<div class="notice"><strong>Sorry, we could not load the calendar just now.</strong><br>Please call <a href="tel:+61450511580">'+CONFIG.phone+'</a> or email <a href="mailto:'+CONFIG.recipient+'">'+CONFIG.recipient+'</a> and we will help you book.</div>';
+  });
+})();
+</script>
+</body>
+</html>

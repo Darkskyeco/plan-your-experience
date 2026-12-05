@@ -1,0 +1,61 @@
+# availability.csv  -  EDIT THIS FILE to open or close nights on the "Plan your stay" page.
+# Columns: date,lodge,status
+#   date   = YYYY-MM-DD (the NIGHT that is taken), or a range written as 2027-03-07..2027-03-08 (both nights included)
+#   lodge  = grevillea or banksia
+#   status = unavailable   (any night NOT listed here is available)
+# A guest checks out on the morning of the departure day, so list only the nights actually slept.
+# Lines starting with # are ignored. Past dates are always unavailable.
+date,lodge,status
+# Grevillea Lodge: bookings taken from the Emu Hive guest calendar (nights slept, no guest details kept here).
+2026-12-04..2026-12-07,grevillea,unavailable
+2026-12-20..2026-12-24,grevillea,unavailable
+2026-12-27..2026-12-29,grevillea,unavailable
+# New Year blocked by Mark and Wendy (calendar entry "G Blocked")
+2026-12-30..2026-12-31,grevillea,unavailable
+2027-01-01..2027-01-03,grevillea,unavailable
+2027-01-07..2027-01-10,grevillea,unavailable
+2027-06-01..2027-06-03,grevillea,unavailable
+2027-06-30..2027-07-04,grevillea,unavailable
+2027-07-05..2027-07-08,grevillea,unavailable
+# Banksia Lodge: bookings (includes stays moved from Grevillea, marked G > B in the calendar) taken from the Emu Hive guest calendar (nights slept, no guest details kept here).
+2026-12-12..2026-12-14,banksia,unavailable
+2026-12-25..2026-12-27,banksia,unavailable
+2026-12-28..2026-12-29,banksia,unavailable
+# New Year blocked by Mark and Wendy (calendar entry "B Blocked")
+2026-12-30..2026-12-31,banksia,unavailable
+2027-01-02..2027-01-03,banksia,unavailable
+2027-02-01..2027-02-02,banksia,unavailable
+2027-02-08..2027-02-10,banksia,unavailable
+2027-03-07..2027-03-08,banksia,unavailable
+2027-03-26..2027-03-28,banksia,unavailable
+2027-03-29..2027-04-01,banksia,unavailable
+2027-04-02..2027-04-03,banksia,unavailable
+2027-04-11..2027-04-13,banksia,unavailable
+2027-05-07..2027-05-08,banksia,unavailable
+2027-06-04..2027-06-05,banksia,unavailable
+2027-07-02..2027-07-04,banksia,unavailable
+2027-07-05..2027-07-08,banksia,unavailable
+2027-07-11..2027-07-15,banksia,unavailable
+2027-07-16..2027-07-18,banksia,unavailable
+2027-07-31..2027-08-01,banksia,unavailable
+2027-09-30..2027-10-02,banksia,unavailable
+# Mark and Wendy's own block-outs (calendar events titled "Block", no G or B). Apply to both lodges.
+# Nights slept: from the start date through the morning of the end date (end morning is not a night).
+2027-03-14..2027-03-23,grevillea,unavailable
+2027-03-14..2027-03-23,banksia,unavailable
+2027-05-16..2027-05-22,grevillea,unavailable
+2027-05-16..2027-05-22,banksia,unavailable
+2027-06-15..2027-06-21,grevillea,unavailable
+2027-06-15..2027-06-21,banksia,unavailable
+2027-07-20..2027-07-22,grevillea,unavailable
+2027-07-20..2027-07-22,banksia,unavailable
+2027-08-13..2027-08-19,grevillea,unavailable
+2027-08-13..2027-08-19,banksia,unavailable
+2027-09-12..2027-09-18,grevillea,unavailable
+2027-09-12..2027-09-18,banksia,unavailable
+2027-10-12..2027-10-18,grevillea,unavailable
+2027-10-12..2027-10-18,banksia,unavailable
+2027-11-10..2027-11-16,grevillea,unavailable
+2027-11-10..2027-11-16,banksia,unavailable
+2027-12-10..2027-12-16,grevillea,unavailable
+2027-12-10..2027-12-16,banksia,unavailable
