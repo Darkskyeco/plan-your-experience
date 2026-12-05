@@ -1,2 +1,43 @@
-# plan-your-experience
-Plan your experience at Dark Sky Hill, Coonabarabran: skywatching and the heritage cave tour.
+# Plan your experience (Dark Sky Hill)
+
+A simple, phone-first page for Dark Sky Hill, Coonabarabran: pick a date for **Skywatching** or the **Heritage Cave Tour**, see the seats left, and click through to 123Tix to book.
+
+Live: https://darkskyeco.github.io/plan-your-experience/
+(The old address https://darkskyeco.github.io/plan-your-night/ redirects here, including #heritage.)
+
+## Files
+- `index.html` - the whole page (icon embedded). Settings are in the CONFIG block at the top of the script.
+- `seats.csv` - booked seats. **This is the file you edit.**
+- `session-dates.csv` - the planning list of open and closed dates (the page's CLOSED list is built from it).
+
+## Capacity
+Skywatching 8 seats a session. Heritage Cave Tour 5 seats a session (Plan C, 3 golf carts).
+Change them in `index.html`: `var CAPACITY = {sky: 8, tour: 5};`
+
+## How to update booked seats by hand
+Seats left on each date = capacity minus the number booked in `seats.csv`.
+
+1. Open `seats.csv` on GitHub (Darkskyeco/plan-your-experience), click the pencil (Edit).
+2. Add one line per date and experience, then commit. The page updates within a minute or so.
+
+```
+date,tour,booked
+2027-01-06,skywatching,3
+2027-01-06,cave,2
+```
+
+- `date` is YYYY-MM-DD. `tour` is `skywatching` or `cave`. `booked` is the total seats already taken.
+- Several lines for the same date and tour are added together, so a guest added by hand can go on a new line (e.g. `2027-01-06,skywatching,2`).
+- A date with no line has 0 booked, so shows full capacity.
+- When booked reaches capacity the date shows **Full** and can't be picked.
+- Lines starting with `#` are ignored.
+
+## Switching to 123Tix bookings later
+Counts are read by one function, `loadBooked()`, in the script. It returns `{sky: {date: booked}, tour: {date: booked}}`.
+When the 123Tix API is available, replace its body with a call to the feed (or a small function that adds the 123Tix count to the hand-entered rows from `seats.csv`). Nothing else on the page changes.
+
+## Book buttons
+They go to the 123Tix main page for now (`SKY_URL` and `TOUR_URL` in CONFIG). When the real event pages are live (events 56475 skywatching and 56476 cave tour), put those links in and commit.
+
+## Publishing
+A GitHub Action (`.github/workflows/pages.yml`) copies `main` to the `gh-pages` branch on every push, and GitHub Pages serves `gh-pages`.

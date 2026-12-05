@@ -1,0 +1,5 @@
+# Seats already booked, one row per date and experience. Seats left = capacity minus booked.
+# Capacity: skywatching 8, cave tour 5 (set in the CONFIG block at the top of index.html).
+# tour is "skywatching" or "cave". A date with no row has 0 booked. Lines starting with # are ignored.
+# Example (remove the # to use it):  2027-01-06,skywatching,3
+date,tour,booked
