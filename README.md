@@ -37,7 +37,11 @@ Counts are read by one function, `loadBooked()`, in the script. It returns `{sky
 When the 123Tix API is available, replace its body with a call to the feed (or a small function that adds the 123Tix count to the hand-entered rows from `seats.csv`). Nothing else on the page changes.
 
 ## Book buttons
-They go to the 123Tix main page for now (`SKY_URL` and `TOUR_URL` in CONFIG). When the real event pages are live (events 56475 skywatching and 56476 cave tour), put those links in and commit.
+Live January dates go straight to that date's 123Tix event page. The links are in `EVENT_URLS` in the CONFIG block of `index.html`, keyed by date (`2027-01-05`, and so on), with a `sky` and `tour` URL for each day.
+
+When later months go live, add their dates and URLs to `EVENT_URLS` and commit. A date that is open on the calendar but not yet in the map shows "Bookings for this date open soon" and the usual Call / Email buttons, and is not sent to the generic 123Tix search page.
+
+URL shape: `https://darkskyhill.123tix.com.au/events/{id}/dark-sky-hill-skywatching` or `.../dark-sky-hill-heritage-tour`.
 
 ## Publishing
 A GitHub Action (`.github/workflows/pages.yml`) copies `main` to the `gh-pages` branch on every push, and GitHub Pages serves `gh-pages`.

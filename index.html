@@ -92,8 +92,7 @@ footer a{color:var(--mute)}
     <h3>Dark Sky Hill Skywatching</h3>
     <p class="meta">Small groups, up to 8 guests. Adults $125, children $75.</p>
     <!-- TODO: confirm session length and start time against 123Tix event 56475 -->
-    <a class="btn" id="bookSky" href="https://www.123tix.com.au/">Book skywatching on 123Tix</a>
-    <!-- TODO: replace https://www.123tix.com.au/ (here and in SKY_URL in the script) with the real skywatching event URL, e.g. https://darkskyhill.123tix.com.au/events/darkskyhill ... (event 56475) -->
+    <a class="btn" id="bookSky" href="#grid-sky">Book skywatching on 123Tix</a>
     <p class="small">You choose your night and tickets on the booking page. Bookings are confirmed by email.</p>
   </div>
 </section>
@@ -116,8 +115,7 @@ footer a{color:var(--mute)}
     <p class="meta">Adults $75, children $25.</p>
     <p>To protect this special place, cave tour groups are limited to 5 and we don't run private tours.</p>
     <!-- TODO: confirm price tiers against 123Tix event 56476 -->
-    <a class="btn" id="bookTour" href="https://www.123tix.com.au/">Book the heritage tour on 123Tix</a>
-    <!-- TODO: replace https://www.123tix.com.au/ (here and in TOUR_URL in the script) with the real heritage tour event URL (event 56476) -->
+    <a class="btn" id="bookTour" href="#grid-tour">Book the heritage tour on 123Tix</a>
     <p class="small">You choose your date and tickets on the booking page.</p>
   </div>
 </section>
@@ -140,8 +138,38 @@ footer a{color:var(--mute)}
 <script>
 /* ---- CONFIG: edit these lines only ---- */
 var OPENING_DATE = "2027-01-05";                 // first bookable date (confirmed by Mark 4 Dec 2026)
-var SKY_URL  = "https://www.123tix.com.au/";     // TODO: real 123Tix skywatching event URL (event 56475)
-var TOUR_URL = "https://www.123tix.com.au/";     // TODO: real 123Tix heritage tour event URL (event 56476)
+/* Live 123Tix event pages, keyed by date (YYYY-MM-DD).
+   Add February–June dates here when those sessions go live.
+   A date not listed shows "Bookings for this date open soon" and the contact buttons. */
+var EVENT_URLS = {
+  "2027-01-05": {sky: "https://darkskyhill.123tix.com.au/events/56475/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56476/dark-sky-hill-heritage-tour"},
+  "2027-01-06": {sky: "https://darkskyhill.123tix.com.au/events/56484/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56621/dark-sky-hill-heritage-tour"},
+  "2027-01-07": {sky: "https://darkskyhill.123tix.com.au/events/56485/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56622/dark-sky-hill-heritage-tour"},
+  "2027-01-08": {sky: "https://darkskyhill.123tix.com.au/events/56486/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56623/dark-sky-hill-heritage-tour"},
+  "2027-01-09": {sky: "https://darkskyhill.123tix.com.au/events/56487/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56624/dark-sky-hill-heritage-tour"},
+  "2027-01-10": {sky: "https://darkskyhill.123tix.com.au/events/56488/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56625/dark-sky-hill-heritage-tour"},
+  "2027-01-11": {sky: "https://darkskyhill.123tix.com.au/events/56489/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56626/dark-sky-hill-heritage-tour"},
+  "2027-01-12": {sky: "https://darkskyhill.123tix.com.au/events/56490/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56627/dark-sky-hill-heritage-tour"},
+  "2027-01-13": {sky: "https://darkskyhill.123tix.com.au/events/56491/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56628/dark-sky-hill-heritage-tour"},
+  "2027-01-14": {sky: "https://darkskyhill.123tix.com.au/events/56492/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56629/dark-sky-hill-heritage-tour"},
+  "2027-01-15": {sky: "https://darkskyhill.123tix.com.au/events/56493/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56630/dark-sky-hill-heritage-tour"},
+  "2027-01-16": {sky: "https://darkskyhill.123tix.com.au/events/56494/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56631/dark-sky-hill-heritage-tour"},
+  "2027-01-17": {sky: "https://darkskyhill.123tix.com.au/events/56495/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56632/dark-sky-hill-heritage-tour"},
+  "2027-01-18": {sky: "https://darkskyhill.123tix.com.au/events/56496/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56633/dark-sky-hill-heritage-tour"},
+  "2027-01-19": {sky: "https://darkskyhill.123tix.com.au/events/56497/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56634/dark-sky-hill-heritage-tour"},
+  "2027-01-20": {sky: "https://darkskyhill.123tix.com.au/events/56498/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56635/dark-sky-hill-heritage-tour"},
+  "2027-01-21": {sky: "https://darkskyhill.123tix.com.au/events/56499/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56636/dark-sky-hill-heritage-tour"},
+  "2027-01-22": {sky: "https://darkskyhill.123tix.com.au/events/56500/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56637/dark-sky-hill-heritage-tour"},
+  "2027-01-23": {sky: "https://darkskyhill.123tix.com.au/events/56501/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56638/dark-sky-hill-heritage-tour"},
+  "2027-01-24": {sky: "https://darkskyhill.123tix.com.au/events/56502/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56639/dark-sky-hill-heritage-tour"},
+  "2027-01-25": {sky: "https://darkskyhill.123tix.com.au/events/56503/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56640/dark-sky-hill-heritage-tour"},
+  "2027-01-26": {sky: "https://darkskyhill.123tix.com.au/events/56504/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56641/dark-sky-hill-heritage-tour"},
+  "2027-01-27": {sky: "https://darkskyhill.123tix.com.au/events/56505/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56642/dark-sky-hill-heritage-tour"},
+  "2027-01-28": {sky: "https://darkskyhill.123tix.com.au/events/56506/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56643/dark-sky-hill-heritage-tour"},
+  "2027-01-29": {sky: "https://darkskyhill.123tix.com.au/events/56507/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56644/dark-sky-hill-heritage-tour"},
+  "2027-01-30": {sky: "https://darkskyhill.123tix.com.au/events/56508/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56645/dark-sky-hill-heritage-tour"},
+  "2027-01-31": {sky: "https://darkskyhill.123tix.com.au/events/56509/dark-sky-hill-skywatching", tour: "https://darkskyhill.123tix.com.au/events/56646/dark-sky-hill-heritage-tour"}
+};
 var CAPACITY = {sky: 8, tour: 5};                // seats per session: skywatching 8, cave tour 5 (Plan C, 3 golf carts)
 var SEATS_FILE = "seats.csv";                    // booked seats, edited by hand (see README)
 /* Not available dates (Mark's blocked-out days and full Moon rest nights), Sydney dates, 5 Jan to 30 Jun 2027.
@@ -198,12 +226,21 @@ function loadBooked(){
     function left(s){ if(!booked) return null; return Math.max(0,CAPACITY[key]-((booked[key]&&booked[key][s])||0)) }
     function seatsText(n){return n+" seat"+(n==1?"":"s")+" avail"}
     function selectDate(s){ sel=s; showPick(); draw(); }
+    function eventUrl(s){ return (EVENT_URLS[s] && EVENT_URLS[s][key]) || ""; }
     function showPick(){
       if(!sel){pick.innerHTML="";return}
       var n=left(sel);
       if(n===0){sel=null;pick.innerHTML="";return}
-      var who=(n===null)?"":" for up to "+n+" guest"+(n==1?"":"s");
-      pick.innerHTML='<strong>'+short(sel)+'</strong> is available'+who+'.<div class="small">'+pretty(sel)+'</div><a class="btn" href="'+url+'">Book '+short(sel)+' on 123Tix</a><div class="small" style="margin-top:8px">Choose this date again on the booking page.</div>';
+      var ev=eventUrl(sel);
+      var bookBtn=document.getElementById(key=="sky"?"bookSky":"bookTour");
+      if(ev){
+        var who=(n===null)?"":" for up to "+n+" guest"+(n==1?"":"s");
+        pick.innerHTML='<strong>'+short(sel)+'</strong> is available'+who+'.<div class="small">'+pretty(sel)+'</div><a class="btn" href="'+ev+'">Book '+short(sel)+' on 123Tix</a><div class="small" style="margin-top:8px">Choose this date again on the booking page.</div>';
+        if(bookBtn) bookBtn.href=ev;
+      } else {
+        pick.innerHTML='<strong>'+short(sel)+'</strong><div class="small">'+pretty(sel)+'</div><p style="margin:8px 0 10px">Bookings for this date open soon.</p><p class="small">Open 7 days, 9am to 5pm.</p><a class="btn" href="tel:+61450511580">Call 0450 511 580</a> <a class="btn alt" href="mailto:stay@darkskyeco.com.au">Email us</a>';
+        if(bookBtn) bookBtn.href="#questions";
+      }
     }
     function draw(){
       var y=months[cur][0], m=months[cur][1];
@@ -256,9 +293,9 @@ function loadBooked(){
     this.refresh();
   }
 
-  document.getElementById("bookSky").href=SKY_URL;
-  document.getElementById("bookTour").href=TOUR_URL;
-  pickers.push(new Picker("sky",SKY_URL), new Picker("tour",TOUR_URL));
+  document.getElementById("bookSky").href="#grid-sky";
+  document.getElementById("bookTour").href="#grid-tour";
+  pickers.push(new Picker("sky"), new Picker("tour"));
   loadBooked().then(function(b){booked=b}).catch(function(){booked=null}).then(function(){pickers.forEach(function(p){p.refresh()})});
 
   /* two choices at the top: show one experience at a time. #heritage and #skywatching both work. */
