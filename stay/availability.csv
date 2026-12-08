@@ -1,72 +1,63 @@
-# availability.csv  -  EDIT THIS FILE to open or close nights on the "Plan your stay" page.
+# availability.csv  -  the nights shown as unavailable on the "Plan your stay" page.
 # Columns: date,lodge,status
 #   date   = YYYY-MM-DD (the NIGHT that is taken), or a range written as 2027-03-07..2027-03-08 (both nights included)
 #   lodge  = grevillea or banksia
 #   status = unavailable   (any night NOT listed here is available)
-# A guest checks out on the morning of the departure day, so list only the nights actually slept.
-# Lines starting with # are ignored. Past dates are always unavailable.
+# SOURCE OF TRUTH: Bookings247 (property 3214). From 2026-12-09, nights below 2026-12-09 to 2028-08-01 are copied from Bookings247's own sold/closed data.
+# Bookings247 is 100% correct. Do not add nights from other calendars unless Bookings247 also shows them closed.
 date,lodge,status
-# Grevillea Lodge: bookings taken from the Emu Hive guest calendar (nights slept, no guest details kept here).
+# Grevillea Lodge
 2026-12-04..2026-12-07,grevillea,unavailable
 2026-12-20..2026-12-24,grevillea,unavailable
-2026-12-27..2026-12-29,grevillea,unavailable
-# New Year blocked by Mark and Wendy (calendar entry "G Blocked")
-2026-12-30..2026-12-31,grevillea,unavailable
-2027-01-01..2027-01-03,grevillea,unavailable
+2026-12-27..2027-01-03,grevillea,unavailable
 2027-01-07..2027-01-10,grevillea,unavailable
-# Untagged calendar stay (no G/B prefix). Nights of 5 and 6 Feb 2027. Mark confirmed this is Grevillea in Update247. No guest details kept here.
 2027-02-05..2027-02-06,grevillea,unavailable
-2027-06-01..2027-06-03,grevillea,unavailable
-2027-06-30..2027-07-04,grevillea,unavailable
-2027-07-05..2027-07-08,grevillea,unavailable
-2028-07-21..2028-07-23,grevillea,unavailable
+2027-02-17..2027-02-24,grevillea,unavailable
+2027-03-14..2027-03-24,grevillea,unavailable
+2027-03-26..2027-03-28,grevillea,unavailable
+2027-04-11..2027-04-13,grevillea,unavailable
+2027-05-07..2027-05-08,grevillea,unavailable
+2027-05-16..2027-05-23,grevillea,unavailable
+2027-06-01..2027-06-05,grevillea,unavailable
+2027-06-15..2027-06-23,grevillea,unavailable
+2027-06-30..2027-07-08,grevillea,unavailable
+2027-07-11..2027-07-23,grevillea,unavailable
+2027-08-13..2027-08-20,grevillea,unavailable
+2027-09-12..2027-09-19,grevillea,unavailable
+2027-09-30..2027-10-02,grevillea,unavailable
+2027-10-12..2027-10-19,grevillea,unavailable
+2027-11-10..2027-11-17,grevillea,unavailable
+2027-12-10..2027-12-17,grevillea,unavailable
+2028-02-07..2028-02-14,grevillea,unavailable
+2028-03-07..2028-03-14,grevillea,unavailable
+2028-05-05..2028-05-12,grevillea,unavailable
+2028-06-03..2028-06-10,grevillea,unavailable
+2028-07-03..2028-07-10,grevillea,unavailable
+2028-08-01..2028-08-07,grevillea,unavailable
 2028-08-12..2028-08-25,grevillea,unavailable
-# Banksia Lodge: bookings (includes stays moved from Grevillea, marked G > B in the calendar) taken from the Emu Hive guest calendar (nights slept, no guest details kept here).
+# Banksia Lodge
 2026-12-12..2026-12-14,banksia,unavailable
 2026-12-19..2026-12-21,banksia,unavailable
-2026-12-25..2026-12-27,banksia,unavailable
-2026-12-28..2026-12-29,banksia,unavailable
-# New Year blocked by Mark and Wendy (calendar entry "B Blocked")
-2026-12-30..2026-12-31,banksia,unavailable
+2026-12-25..2026-12-31,banksia,unavailable
 2027-01-02..2027-01-03,banksia,unavailable
-2027-02-01..2027-02-02,banksia,unavailable
-2027-02-08..2027-02-10,banksia,unavailable
-2027-03-07..2027-03-08,banksia,unavailable
-2027-03-26..2027-03-28,banksia,unavailable
-2027-03-29..2027-04-01,banksia,unavailable
-2027-04-02..2027-04-03,banksia,unavailable
-2027-04-11..2027-04-13,banksia,unavailable
-2027-05-07..2027-05-08,banksia,unavailable
-2027-06-04..2027-06-05,banksia,unavailable
-2027-07-02..2027-07-04,banksia,unavailable
-2027-07-05..2027-07-08,banksia,unavailable
-2027-07-11..2027-07-15,banksia,unavailable
-2027-07-16..2027-07-18,banksia,unavailable
+2027-02-01..2027-02-10,banksia,unavailable
+2027-02-17..2027-02-24,banksia,unavailable
+2027-03-07..2027-03-09,banksia,unavailable
+2027-03-14..2027-03-24,banksia,unavailable
+2027-03-29..2027-04-03,banksia,unavailable
+2027-05-16..2027-05-23,banksia,unavailable
+2027-06-15..2027-06-23,banksia,unavailable
+2027-07-02..2027-07-08,banksia,unavailable
+2027-07-19..2027-07-23,banksia,unavailable
 2027-07-31..2027-08-01,banksia,unavailable
-2027-09-30..2027-10-02,banksia,unavailable
-# Mark and Wendy's own block-outs (calendar events titled "Block", no G or B). Apply to both lodges.
-# Nights slept: from the start date through the morning of the end date (end morning is not a night).
-2027-02-17..2027-02-23,grevillea,unavailable
-2027-02-17..2027-02-23,banksia,unavailable
-2027-03-14..2027-03-23,grevillea,unavailable
-2027-03-14..2027-03-23,banksia,unavailable
-2027-05-16..2027-05-22,grevillea,unavailable
-2027-05-16..2027-05-22,banksia,unavailable
-2027-06-15..2027-06-21,grevillea,unavailable
-2027-06-15..2027-06-21,banksia,unavailable
-2027-07-20..2027-07-22,grevillea,unavailable
-2027-07-20..2027-07-22,banksia,unavailable
-2027-08-13..2027-08-19,grevillea,unavailable
-2027-08-13..2027-08-19,banksia,unavailable
-2027-09-12..2027-09-18,grevillea,unavailable
-2027-09-12..2027-09-18,banksia,unavailable
-2027-10-12..2027-10-18,grevillea,unavailable
-2027-10-12..2027-10-18,banksia,unavailable
-2027-11-10..2027-11-16,grevillea,unavailable
-2027-11-10..2027-11-16,banksia,unavailable
-2027-12-10..2027-12-16,grevillea,unavailable
-2027-12-10..2027-12-16,banksia,unavailable
-2028-07-03..2028-07-09,grevillea,unavailable
-2028-07-03..2028-07-09,banksia,unavailable
-2028-08-01..2028-08-07,grevillea,unavailable
+2027-08-13..2027-08-20,banksia,unavailable
+2027-09-12..2027-09-19,banksia,unavailable
+2027-10-12..2027-10-19,banksia,unavailable
+2027-11-10..2027-11-17,banksia,unavailable
+2027-12-10..2027-12-17,banksia,unavailable
+2028-02-07..2028-02-14,banksia,unavailable
+2028-03-07..2028-03-14,banksia,unavailable
+2028-05-05..2028-05-12,banksia,unavailable
+2028-06-03..2028-06-10,banksia,unavailable
+2028-07-03..2028-07-10,banksia,unavailable
 2028-08-01..2028-08-07,banksia,unavailable
