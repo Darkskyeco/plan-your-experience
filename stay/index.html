@@ -26,6 +26,8 @@ h2 .n{display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;text-align
 .btn{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:700;background:var(--w);color:#000;border-radius:12px;padding:16px 18px;margin:12px 0 0;font-size:1.1rem;border:2px solid var(--w);cursor:pointer}
 .btn.alt{background:transparent;color:var(--w)}
 .btn[disabled]{opacity:.6;cursor:wait}
+.book-primary{font-size:1.3rem;padding:20px 18px;margin:10px 0 0}
+.or-form{margin:26px 0 14px;padding-top:18px;border-top:1px solid var(--line);text-align:center;color:var(--text);font-weight:700;font-size:1.1rem}
 .back{display:block;text-align:left;font-size:.95rem;font-weight:600;margin:0 0 10px;color:var(--w);text-decoration:none}
 .back:hover,.back:focus{text-decoration:underline}
 .step4-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 8px}
@@ -146,13 +148,10 @@ footer a{color:var(--mute)}
 </section>
 
 <section id="s-form" class="hide">
-  <div class="step4-head">
-    <h2><span class="n">4</span>Send your booking request by completing the form below</h2>
-    <div class="step4-alt">
-      <span class="step4-or">— OR —</span>
-      <a class="btn alt" id="bookOnline" href="https://www.bookings247.com.au/booking2/booknow.php?property_id=3214" target="_blank" rel="noopener noreferrer">Book Online Now</a>
-    </div>
-  </div>
+  <h2><span class="n">4</span>Book Online Now</h2>
+  <p class="small" style="margin:6px 0 0">Your lodge and dates are carried across, so there is no need to pick them again. Press Go on the next page and add your details.</p>
+  <a class="btn book-primary" id="bookOnline" href="https://www.bookings247.com.au/booking2/booknow.php?property_id=3214" target="_blank" rel="noopener noreferrer">Book Online Now</a>
+  <div class="or-form">Or send a booking request via the form below</div>
   <form class="card" id="form" novalidate>
     <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off"></label></div>
     <div class="field" style="margin-top:0"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name"><div class="err hide" id="e-name">Please enter your name.</div></div>
@@ -245,6 +244,9 @@ function loadAvailability(){
   });
 }
 
+/* Bookings247 room ids: 2-night rate and 3+ night rate */
+var B247={propertyId:3214,base:"https://www.bookings247.com.au/booking2/booknow.php",
+  rooms:{grevillea:{n2:8024,n3:8025},banksia:{n2:7158,n3:7159}}};
 (function(){
   var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
   var DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"], DOWL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -436,7 +438,15 @@ function loadAvailability(){
   });
 
   /* ---------- quote ---------- */
+  function updateBookLink(){
+    var a=$("bookOnline"); if(!a) return;
+    var plain=B247.base+"?property_id="+B247.propertyId;
+    if(!(S.lodge&&S.arr&&S.dep&&B247.rooms[S.lodge])){a.href=plain;return}
+    var n=nights(), r=B247.rooms[S.lodge], id=n>=3?r.n3:r.n2;
+    a.href=plain+"&room_id="+id+"&checkin="+S.arr+"&checkout="+S.dep+"&nights="+n;
+  }
   function renderQuote(){
+    updateBookLink();
     if(!(S.arr&&S.dep)) return;
     var q=quote(), L=CONFIG.lodges[S.lodge], r=lodgeRate();
     $("lodgeRows").innerHTML=
