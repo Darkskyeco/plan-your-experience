@@ -260,7 +260,7 @@ var B247={propertyId:3214,base:"https://www.bookings247.com.au/booking2/booknow.
   function short(s){var p=s.split("-");return DOWL[new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()].slice(0,3)+" "+(+p[2])+" "+MON[+p[1]-1].slice(0,3)}
   function pretty(s){var p=s.split("-");return DOWL[new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()]+" "+(+p[2])+" "+MON[+p[1]-1]+" "+p[0]}
   function money(n){return "$"+(n%1===0?n.toLocaleString("en-AU"):n.toFixed(2))}
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"""}[c]})}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"\u0026quot;"}[c]})}
 
   var today=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   var earliest=addDays(today,CONFIG.earliestArrivalDaysFromToday);
