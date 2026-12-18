@@ -150,6 +150,7 @@ footer a{color:var(--mute)}
   <h2><span class="n">4</span>Book Online Now</h2>
   <p class="small" style="margin:6px 0 0">Your lodge and dates carry across to our booking page, so there's no need to pick them again. On the next page, press the green button and complete your reservation details, add in your experiences or leave that until you arrive.</p>
   <a class="btn book-primary" id="bookOnline" href="https://www.bookings247.com.au/booking2/booknow.php?property_id=3214" target="_blank" rel="noopener noreferrer">Book Online Now</a>
+  <div class="notice phone-note" style="margin-top:16px">Prefer to book by phone, or want to double-check bank details before transferring? You're always welcome to call Mark on <a href="tel:0450511580">0450 511 580</a>, 7 days from 9am to 5pm.</div>
   <div class="or-form">Or send a booking request via the form below</div>
   <form class="card" id="form" novalidate>
     <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off"></label></div>
@@ -168,17 +169,19 @@ footer a{color:var(--mute)}
 <section id="s-done" class="hide" tabindex="-1">
   <div class="card">
     <h2 id="doneTitle">Thank you!</h2>
-    <p>Your booking request has been sent. <strong>Mark &amp; Wendy will be in touch shortly</strong> to confirm your stay and send you an EFT invoice.</p>
+    <p>Your booking request has been sent. <strong>Mark & Wendy will be in touch shortly</strong> to confirm your stay and send you an EFT invoice.</p>
+    <p class="notice phone-note">Prefer to book by phone, or want to double-check bank details before transferring? You're always welcome to call Mark on <a href="tel:0450511580">0450 511 580</a>, 7 days from 9am to 5pm.</p>
     <div class="notice" id="doneSummary"></div>
     <p>If you need us sooner, call <a href="tel:+61450511580">0450 511 580</a>.</p>
-    <p style="margin-bottom:0">Warm regards,<br><strong>Mark &amp; Wendy Osmond</strong><br>Dark Sky Eco Retreat<br>68 Carmichael Lane, Coonabarabran NSW 2357<br>0450 511 580</p>
+    <p style="margin-bottom:0">Warm regards,<br><strong>Mark & Wendy Osmond</strong><br>Dark Sky Eco Retreat<br>68 Carmichael Lane, Coonabarabran NSW 2357<br>0450 511 580</p>
   </div>
 </section>
 
 <section id="questions">
   <div class="card">
     <h3 style="margin:0 0 4px">Questions?</h3>
-    <p style="margin:6px 0">Mark &amp; Wendy are happy to help. Open 7 days, 9am to 5pm.</p>
+    <p style="margin:6px 0">Mark & Wendy are happy to help. Open 7 days, 9am to 5pm.</p>
+    <p class="phone-note" style="margin:6px 0 0">Prefer to book by phone, or want to double-check bank details before transferring? You're always welcome to call Mark on <a href="tel:0450511580">0450 511 580</a>, 7 days from 9am to 5pm.</p>
     <a class="btn" href="tel:+61450511580">Call 0450 511 580</a>
     <a class="btn alt" href="mailto:stay@darkskyeco.com.au">Email us</a>
   </div>
@@ -257,7 +260,7 @@ var B247={propertyId:3214,base:"https://www.bookings247.com.au/booking2/booknow.
   function short(s){var p=s.split("-");return DOWL[new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()].slice(0,3)+" "+(+p[2])+" "+MON[+p[1]-1].slice(0,3)}
   function pretty(s){var p=s.split("-");return DOWL[new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()]+" "+(+p[2])+" "+MON[+p[1]-1]+" "+p[0]}
   function money(n){return "$"+(n%1===0?n.toLocaleString("en-AU"):n.toFixed(2))}
-  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&","<":"<",">":">",'"':"""}[c]})}
 
   var today=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   var earliest=addDays(today,CONFIG.earliestArrivalDaysFromToday);
