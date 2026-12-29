@@ -3,7 +3,7 @@
 #   date   = YYYY-MM-DD (the NIGHT that is taken), or a range written as 2027-03-07..2027-03-08 (both nights included)
 #   lodge  = grevillea or banksia
 #   status = unavailable   (any night NOT listed here is available)
-# SOURCE OF TRUTH: Bookings247 (property 3214). Nights 2026-12-28 to 2028-02-27 are copied from Bookings247's own sold/closed data by the nightly sync.
+# SOURCE OF TRUTH: Bookings247 (property 3214). Nights 2026-12-29 to 2028-02-28 are copied from Bookings247's own sold/closed data by the nightly sync.
 # Bookings247 is 100% correct. Do not add nights from other calendars unless Bookings247 also shows them closed.
 date,lodge,status
 # Grevillea Lodge
@@ -16,7 +16,7 @@ date,lodge,status
 2027-03-14..2027-03-24,grevillea,unavailable
 2027-03-26..2027-03-28,grevillea,unavailable
 2027-04-04..2027-04-07,grevillea,unavailable
-2027-04-11..2027-04-13,grevillea,unavailable
+2027-04-09..2027-04-13,grevillea,unavailable
 2027-04-16..2027-04-18,grevillea,unavailable
 2027-05-04..2027-05-05,grevillea,unavailable
 2027-05-07..2027-05-08,grevillea,unavailable
@@ -44,7 +44,8 @@ date,lodge,status
 2026-12-19..2026-12-21,banksia,unavailable
 2026-12-25..2026-12-31,banksia,unavailable
 2027-01-02..2027-01-03,banksia,unavailable
-2027-02-01..2027-02-10,banksia,unavailable
+2027-02-01..2027-02-02,banksia,unavailable
+2027-02-08..2027-02-10,banksia,unavailable
 2027-02-17..2027-02-24,banksia,unavailable
 2027-03-07..2027-03-09,banksia,unavailable
 2027-03-14..2027-03-24,banksia,unavailable
