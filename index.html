@@ -4195,8 +4195,9 @@ function loadBooked(){
   while(y0<+ep[0]||(y0==+ep[0]&&m0<=+ep[1]-1)){months.push([y0,m0]);m0++;if(m0>11){m0=0;y0++}}
   var pickers=[];
 
-  /* Geocentric Sun and Moon positions (main terms from Meeus), at 9pm Sydney time.
-     A dark night is within 3 days of new moon and has at most 10% lunar illumination. */
+  /* Geocentric Sun and Moon positions (main terms from Meeus).
+     Dark nights run from 3 nights after the full moon through 3 nights after
+     the following new moon, inclusive, using Coonabarabran local dates. */
   var moonCache={};
   function moonInfo(s){
     if(moonCache[s]) return moonCache[s];
@@ -4235,18 +4236,41 @@ function loadBooked(){
       var cosine=Math.cos(beta*rad)*Math.cos(delta*rad);
       return {delta:delta,illumination:(1-cosine)/2};
     }
-    var current=position(when), distance=Infinity, step=86400000/2;
-    var a=when-5*86400000, prev=position(a).delta;
-    for(var t=a+step;t<=when+5*86400000;t+=step){
-      var now=position(t).delta;
-      if(prev<0 && now>=0 && now-prev<180){
-        var lo=t-step,hi=t;
-        for(var j=0;j<20;j++){var mid=(lo+hi)/2;if(position(mid).delta<0)lo=mid;else hi=mid}
-        distance=Math.min(distance,Math.abs((lo+hi)/2-when)/86400000);
-      }
-      prev=now;
+    var day=86400000;
+    function transition(t,full){
+      var d=position(t).delta;
+      return full?norm(d)-180:d;
     }
-    return moonCache[s]={illumination:current.illumination,distance:distance,dark:distance<=3 && current.illumination<=0.10};
+    function findPhase(from,direction,full){
+      for(var i=0;i<32;i++){
+        var x=from+direction*i*day,y=x+direction*day;
+        var lo=Math.min(x,y),hi=Math.max(x,y);
+        var a=transition(lo,full),b=transition(hi,full);
+        if(a<0 && b>=0 && b-a<180){
+          for(var j=0;j<24;j++){
+            var mid=(lo+hi)/2;
+            if(transition(mid,full)<0)lo=mid;else hi=mid;
+          }
+          return (lo+hi)/2;
+        }
+      }
+      throw new Error("Could not calculate moon phase for "+s);
+    }
+    function localDay(ms){
+      var o={};fmt.formatToParts(new Date(ms)).forEach(function(x){o[x.type]=x.value});
+      return Date.UTC(+o.year,+o.month-1,+o.day)/day;
+    }
+    var full=findPhase(when,-1,true);
+    var nextFull=findPhase(when,1,true);
+    var todayDay=Date.UTC(p[0],p[1]-1,p[2])/day;
+    // Either cycle can apply if a phase falls later on the same local day.
+    var dark=[full,nextFull].some(function(f){
+      var first=localDay(f)+3;
+      if(todayDay<first)return false;
+      var nm=findPhase(f,1,false);
+      return todayDay<=localDay(nm)+3;
+    });
+    return moonCache[s]={dark:dark};
   }
 
   function Picker(key,url){
