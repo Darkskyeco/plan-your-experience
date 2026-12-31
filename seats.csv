@@ -1,7 +1,59 @@
-# Seats already booked, one row per date and experience. Seats left = capacity minus booked.
+# Seats already booked or held, one row per date and experience. Seats left = capacity minus booked.
 # Capacity: skywatching 8, cave tour 5 (set in the CONFIG block at the top of index.html).
 # tour is "skywatching" or "cave". A date with no row has 0 booked. Lines starting with # are ignored.
-# Example (remove the # to use it):  2027-01-06,skywatching,3
+# Published sessions are synced nightly from public 123TIX pages. Lodge holds are already reflected in 123TIX limits.
 date,tour,booked
+2027-01-05,skywatching,0
+2027-01-05,cave,0
+2027-01-06,skywatching,0
+2027-01-06,cave,0
+2027-01-07,skywatching,0
+2027-01-07,cave,0
 2027-01-08,skywatching,3
+2027-01-08,cave,0
+2027-01-09,skywatching,0
+2027-01-09,cave,0
 2027-01-10,skywatching,4
+2027-01-10,cave,0
+2027-01-11,skywatching,0
+2027-01-11,cave,0
+2027-01-12,skywatching,0
+2027-01-12,cave,0
+2027-01-13,skywatching,0
+2027-01-13,cave,0
+2027-01-14,skywatching,0
+2027-01-14,cave,0
+2027-01-15,skywatching,0
+2027-01-15,cave,0
+2027-01-16,skywatching,0
+2027-01-16,cave,0
+2027-01-17,skywatching,0
+2027-01-17,cave,0
+2027-01-18,skywatching,0
+2027-01-18,cave,0
+2027-01-19,skywatching,0
+2027-01-19,cave,0
+2027-01-20,skywatching,0
+2027-01-20,cave,0
+2027-01-21,skywatching,0
+2027-01-21,cave,0
+2027-01-22,skywatching,0
+2027-01-22,cave,0
+2027-01-23,skywatching,0
+2027-01-23,cave,0
+2027-01-24,skywatching,0
+2027-01-24,cave,0
+2027-01-25,skywatching,0
+2027-01-25,cave,0
+2027-01-26,skywatching,0
+2027-01-26,cave,0
+2027-01-27,skywatching,0
+2027-01-27,cave,0
+2027-01-28,skywatching,0
+2027-01-28,cave,0
+2027-01-29,skywatching,0
+2027-01-29,cave,0
+2027-01-30,skywatching,0
+2027-01-30,cave,0
+2027-01-31,skywatching,0
+2027-01-31,cave,0
