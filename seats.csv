@@ -3,3 +3,5 @@
 # tour is "skywatching" or "cave". A date with no row has 0 booked. Lines starting with # are ignored.
 # Example (remove the # to use it):  2027-01-06,skywatching,3
 date,tour,booked
+2027-01-08,skywatching,3
+2027-01-10,skywatching,4
